@@ -1,12 +1,20 @@
+/**
+ * TypeScript Type Definitions
+ * 
+ * This file contains the interfaces used throughout the application to define data structures.
+ * This ensures type safety for content like travel packages, gallery items, and blog posts.
+ */
 
+// Represents a single day in a travel package itinerary
 export interface ItineraryDay {
   day: number;
   title: string;
-  title_id?: string;
+  title_id?: string; // Indonesian translation
   description: string;
-  description_id?: string;
+  description_id?: string; // Indonesian translation
 }
 
+// Represents a complete travel package (e.g., Umrah, Tour)
 export interface TravelPackage {
   id: string;
   title: string;
@@ -28,6 +36,7 @@ export interface TravelPackage {
   notes_id?: string[];
 }
 
+// Represents an image in the gallery
 export interface GalleryItem {
   id: string;
   image: string;
@@ -37,6 +46,7 @@ export interface GalleryItem {
   location_id?: string;
 }
 
+// Represents a blog post article
 export interface BlogPost {
   id: string;
   title: string;
@@ -51,6 +61,7 @@ export interface BlogPost {
   author: string;
 }
 
+// Represents a customer testimonial
 export interface Testimonial {
   id: number;
   name: string;

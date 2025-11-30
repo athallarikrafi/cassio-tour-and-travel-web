@@ -1,3 +1,9 @@
+/**
+ * Destinations Page Component
+ * 
+ * Displays the full catalog of travel packages available.
+ * It renders a grid of PackageCard components.
+ */
 
 import React from 'react';
 import { Search } from 'lucide-react';

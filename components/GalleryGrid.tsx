@@ -1,3 +1,9 @@
+/**
+ * Gallery Grid Component
+ * 
+ * Renders a responsive grid of gallery images.
+ * Features a hover effect that reveals the image caption and location overlay.
+ */
 
 import React from 'react';
 import { MapPin } from 'lucide-react';

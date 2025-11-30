@@ -1,3 +1,9 @@
+/**
+ * About Component
+ * 
+ * Displays company information and key selling points on the Home page.
+ * Features a split layout with an image on one side and text/features on the other.
+ */
 
 import React from 'react';
 import { Star, CheckCircle2 } from 'lucide-react';

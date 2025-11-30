@@ -1,3 +1,9 @@
+/**
+ * Gallery Page Component
+ * 
+ * Displays the complete collection of travel photos using a grid layout.
+ * Items are fetched from the constants file.
+ */
 
 import React from 'react';
 import { GALLERY_ITEMS } from '../constants';

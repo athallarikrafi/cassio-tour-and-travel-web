@@ -1,3 +1,9 @@
+/**
+ * Hero Component
+ * 
+ * Displays the large banner at the top of the Home page.
+ * Includes a background image, main headline, and call-to-action buttons.
+ */
 
 import React from 'react';
 import { Link } from 'react-router-dom';

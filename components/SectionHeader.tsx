@@ -1,3 +1,9 @@
+/**
+ * Section Header Component
+ * 
+ * Reusable component for section titles on the Home page.
+ * Supports a subtitle, main title, and an optional link to a full page.
+ */
 
 import React from 'react';
 import { Link } from 'react-router-dom';

@@ -1,3 +1,10 @@
+/**
+ * Application Entry Point
+ * 
+ * This file serves as the root of the React application.
+ * It locates the DOM element with id 'root' and mounts the React App component.
+ */
+
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import App from './App';

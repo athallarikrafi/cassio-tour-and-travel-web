@@ -1,3 +1,13 @@
+/**
+ * Blog Detail Page Component
+ * 
+ * Renders the full content of a selected blog post.
+ * Features:
+ * - Header with author and date metadata.
+ * - Featured image.
+ * - Full text content.
+ * - Social sharing section.
+ */
 
 import React, { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';

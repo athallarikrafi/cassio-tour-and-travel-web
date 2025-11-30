@@ -1,3 +1,10 @@
+/**
+ * Application Constants
+ * 
+ * This file serves as the database for the frontend application.
+ * It contains static data for contact info, travel packages, gallery items, 
+ * blog posts, and testimonials. 
+ */
 
 import { BlogPost, GalleryItem, TravelPackage, Testimonial } from "./types";
 

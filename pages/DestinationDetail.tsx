@@ -1,3 +1,13 @@
+/**
+ * Destination Detail Page Component
+ * 
+ * Displays detailed information for a specific travel package.
+ * Features:
+ * - Dynamic routing based on package ID.
+ * - Detailed itinerary view.
+ * - Included facilities list.
+ * - Sticky sidebar for booking actions (WhatsApp integration).
+ */
 
 import React, { useEffect } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';

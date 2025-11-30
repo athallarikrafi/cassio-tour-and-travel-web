@@ -1,3 +1,13 @@
+/**
+ * Language Context
+ * 
+ * Provides global state management for application language (English/Indonesian).
+ * Contains a dictionary of UI translations and helper functions to retrieve localized strings.
+ * 
+ * Exports:
+ * - LanguageProvider: Wraps the app to provide context.
+ * - useLanguage: Hook to access language state and translation helpers.
+ */
 
 import React, { createContext, useState, useContext, ReactNode } from 'react';
 
@@ -115,11 +125,13 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 export const LanguageProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [language, setLanguage] = useState<Language>('en');
 
+  // Translate static UI string
   const t = (key: string): string => {
     if (!uiTranslations[key]) return key;
     return uiTranslations[key][language];
   };
 
+  // Get localized content from dynamic objects (handles _id properties)
   const getLang = (obj: any, key: string) => {
     if (!obj) return '';
     if (language === 'id') {

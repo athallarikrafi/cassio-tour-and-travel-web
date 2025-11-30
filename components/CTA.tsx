@@ -1,3 +1,9 @@
+/**
+ * Call To Action (CTA) Component
+ * 
+ * Displays a final prompt at the bottom of pages to encourage booking.
+ * Includes a background image and a direct WhatsApp link button.
+ */
 
 import React from 'react';
 import { Phone } from 'lucide-react';

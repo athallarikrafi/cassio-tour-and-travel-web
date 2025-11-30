@@ -1,4 +1,13 @@
-
+<!-- 
+  Main HTML Document 
+  
+  This file configures the basic page structure, including:
+  - Meta tags for viewport and character encoding.
+  - Tailwind CSS script and configuration for custom themes/animations.
+  - Google Fonts imports.
+  - Import map for managing React dependencies in the browser.
+  - The root div container where the React app is injected.
+-->
 <!DOCTYPE html>
 <html lang="en">
   <head>
@@ -7,6 +16,10 @@
     <title>Cassio Tour & Travel - Your Trusted Travel Partner</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
+      /**
+       * Tailwind Configuration
+       * Extends the default theme to include brand-specific colors and custom animations.
+       */
       tailwind.config = {
         theme: {
           extend: {

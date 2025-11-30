@@ -1,3 +1,10 @@
+/**
+ * Package Card Component
+ * 
+ * Displays a summary of a travel package in a card format.
+ * Includes image, duration, price, and a "View Details" button.
+ * Used on Home and Destinations pages.
+ */
 
 import React from 'react';
 import { Link } from 'react-router-dom';

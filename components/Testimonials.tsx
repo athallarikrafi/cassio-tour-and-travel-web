@@ -1,3 +1,9 @@
+/**
+ * Testimonials Component
+ * 
+ * Displays customer reviews in an infinite horizontal marquee.
+ * Features a loop of testimonial cards containing star ratings, text, and customer info.
+ */
 
 import React from 'react';
 import { Star } from 'lucide-react';

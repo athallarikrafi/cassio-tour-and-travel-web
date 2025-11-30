@@ -1,3 +1,13 @@
+/**
+ * Layout Component
+ * 
+ * This component acts as the main wrapper for the application, providing consistent structure.
+ * It includes:
+ * - A responsive Navigation Header with language toggle.
+ * - Main content area for routing.
+ * - Footer with company information and links.
+ * - Floating WhatsApp button for quick contact.
+ */
 
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
@@ -15,6 +25,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
   const location = useLocation();
   const { language, setLanguage, t } = useLanguage();
 
+  // Handle scroll effect for navbar transparency
   useEffect(() => {
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 20);
@@ -23,6 +34,7 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Reset scroll and close mobile menu on route change
   useEffect(() => {
     window.scrollTo(0, 0);
     setIsMobileMenuOpen(false);

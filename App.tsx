@@ -1,3 +1,10 @@
+/**
+ * Main App Component
+ * 
+ * This file handles the application's routing logic using React Router.
+ * It also wraps the entire application with the LanguageProvider context 
+ * to ensure translation data is available throughout the component tree.
+ */
 
 import React from 'react';
 import { HashRouter as Router, Routes, Route } from 'react-router-dom';

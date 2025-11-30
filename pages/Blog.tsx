@@ -1,3 +1,9 @@
+/**
+ * Blog Page Component
+ * 
+ * Displays a list of all blog posts/articles.
+ * Renders BlogCard components in a responsive grid.
+ */
 
 import React from 'react';
 import { BLOG_POSTS } from '../constants';

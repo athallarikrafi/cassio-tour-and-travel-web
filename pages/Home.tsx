@@ -1,3 +1,16 @@
+/**
+ * Home Page Component
+ * 
+ * The main landing page of the application. 
+ * It aggregates various sections including:
+ * - Hero banner
+ * - About Us
+ * - Featured Destinations (Top packages)
+ * - Gallery Preview
+ * - Testimonials
+ * - Blog Preview
+ * - Call to Action (CTA)
+ */
 
 import React from 'react';
 import { Link } from 'react-router-dom';
@@ -18,7 +31,7 @@ import SectionHeader from '../components/SectionHeader';
 const Home: React.FC = () => {
   const { t } = useLanguage();
   
-  // Data Slices
+  // Data Slices for previews
   const featuredPackages = PACKAGES.slice(0, 6);
   const galleryPreview = GALLERY_ITEMS.slice(0, 4);
   const blogPreview = BLOG_POSTS.slice(0, 3);
