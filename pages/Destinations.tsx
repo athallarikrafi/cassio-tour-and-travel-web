@@ -1,8 +1,8 @@
 /**
- * Destinations Page Component
+ * Destinations.tsx - All Packages Page
  * 
- * Displays the full catalog of travel packages available.
- * It renders a grid of PackageCard components.
+ * Displays the full catalog of travel packages.
+ * Unlike Home.tsx which only shows 6, this page maps through ALL items in PACKAGES.
  */
 
 import React from 'react';
@@ -18,6 +18,7 @@ const Destinations: React.FC = () => {
     <div className="py-12 bg-gray-50 min-h-screen">
       <div className="container mx-auto px-4 md:px-6">
         
+        {/* Page Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">{t('dest.title')}</h1>
           <p className="text-gray-600 text-lg">{t('dest.desc')}</p>
@@ -30,6 +31,7 @@ const Destinations: React.FC = () => {
           ))}
         </div>
 
+        {/* Empty State: Shown only if PACKAGES array is empty */}
         {PACKAGES.length === 0 && (
           <div className="text-center py-20">
             <div className="bg-white inline-block p-6 rounded-full mb-4 shadow-sm">

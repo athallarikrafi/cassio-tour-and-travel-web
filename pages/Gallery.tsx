@@ -1,8 +1,8 @@
 /**
- * Gallery Page Component
+ * Gallery.tsx - Full Gallery Page
  * 
- * Displays the complete collection of travel photos using a grid layout.
- * Items are fetched from the constants file.
+ * Simple wrapper page that fetches all items from constants
+ * and displays them using the reusable GalleryGrid component.
  */
 
 import React from 'react';
@@ -21,6 +21,7 @@ const Gallery: React.FC = () => {
           <p className="text-gray-600 text-lg">{t('gal.pageDesc')}</p>
         </div>
 
+        {/* Use the reusable component we built in components/GalleryGrid.tsx */}
         <GalleryGrid items={GALLERY_ITEMS} />
       </div>
     </div>

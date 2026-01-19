@@ -1,37 +1,45 @@
 <!-- 
-  Main HTML Document 
+  index.html - The Entry Point of the Website
   
-  This file configures the basic page structure, including:
-  - Meta tags for viewport and character encoding.
-  - Tailwind CSS script and configuration for custom themes/animations.
-  - Google Fonts imports.
-  - Import map for managing React dependencies in the browser.
-  - The root div container where the React app is injected.
+  This is the skeleton of your website. When a user visits your site, this file is loaded first.
+  It sets up the browser environment before React takes over.
 -->
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <!-- Character encoding and viewport settings for mobile responsiveness -->
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Cassio Tour & Travel - Your Trusted Travel Partner</title>
+    
+    <!-- 
+      Tailwind CSS Script 
+      We use the CDN version for quick prototyping. 
+      It allows us to style HTML using classes like "flex", "p-4", "text-red-500".
+    -->
     <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- 
+      Tailwind Configuration 
+      Here we customize Tailwind to match our brand.
+      We add custom colors and animations that aren't available by default.
+    -->
     <script>
-      /**
-       * Tailwind Configuration
-       * Extends the default theme to include brand-specific colors and custom animations.
-       */
       tailwind.config = {
         theme: {
           extend: {
+            // Define custom brand colors accessible via 'text-brand-red', 'bg-brand-hover', etc.
             colors: {
               brand: {
-                red: '#8B0000',
-                hover: '#660000',
+                red: '#8B0000',   // Dark Red
+                hover: '#660000', // Darker Red for hover states
               }
             },
+            // Set the default font stack
             fontFamily: {
               sans: ['Inter', 'sans-serif'],
             },
+            // Custom keyframe animation for the Testimonials marquee effect
             animation: {
               marquee: 'marquee 40s linear infinite',
             },
@@ -45,23 +53,40 @@
         }
       }
     </script>
+
+    <!-- Google Fonts Import -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Basic CSS Reset -->
     <style>
       body { font-family: 'Inter', sans-serif; }
     </style>
-  <script type="importmap">
-{
-  "imports": {
-    "react": "https://aistudiocdn.com/react@^19.2.0",
-    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
-    "react/": "https://aistudiocdn.com/react@^19.2.0/",
-    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.6",
-    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
-  }
-}
-</script>
-</head>
+
+    <!-- 
+      Import Map 
+      This tells the browser where to find specific libraries when we use "import ... from 'react'".
+      Since we aren't using a complex build tool like Webpack here, this is necessary for the browser.
+    -->
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.6",
+        "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0"
+      }
+    }
+    </script>
+  </head>
   <body>
+    <!-- 
+      The Root Div 
+      React will inject the entire application inside this empty div.
+    -->
     <div id="root"></div>
+    
+    <!-- Loads the TypeScript entry point -->
+    <script type="module" src="./index.tsx"></script>
   </body>
 </html>

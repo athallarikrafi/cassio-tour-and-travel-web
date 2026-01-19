@@ -1,8 +1,7 @@
 /**
- * Blog Page Component
+ * Blog.tsx - All Articles Page
  * 
- * Displays a list of all blog posts/articles.
- * Renders BlogCard components in a responsive grid.
+ * Displays a grid of all available blog posts.
  */
 
 import React from 'react';
@@ -21,6 +20,7 @@ const Blog: React.FC = () => {
           <p className="text-gray-600 text-lg">{t('blogPage.desc')}</p>
         </div>
 
+        {/* Responsive Grid for Blog Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {BLOG_POSTS.map((post) => (
             <BlogCard key={post.id} post={post} />

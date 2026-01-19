@@ -1,15 +1,8 @@
 /**
- * Home Page Component
+ * Home.tsx - Landing Page
  * 
- * The main landing page of the application. 
- * It aggregates various sections including:
- * - Hero banner
- * - About Us
- * - Featured Destinations (Top packages)
- * - Gallery Preview
- * - Testimonials
- * - Blog Preview
- * - Call to Action (CTA)
+ * This page aggregates multiple smaller components (Hero, About, Gallery, etc.)
+ * to form the main landing page of the website.
  */
 
 import React from 'react';
@@ -31,19 +24,22 @@ import SectionHeader from '../components/SectionHeader';
 const Home: React.FC = () => {
   const { t } = useLanguage();
   
-  // Data Slices for previews
-  const featuredPackages = PACKAGES.slice(0, 6);
-  const galleryPreview = GALLERY_ITEMS.slice(0, 4);
-  const blogPreview = BLOG_POSTS.slice(0, 3);
+  // Data Slicing: We don't want to show ALL items on the home page.
+  // We limit the number of items for a "preview" feel.
+  const featuredPackages = PACKAGES.slice(0, 6); // Show top 6 packages
+  const galleryPreview = GALLERY_ITEMS.slice(0, 4); // Show top 4 photos
+  const blogPreview = BLOG_POSTS.slice(0, 3); // Show top 3 blog posts
 
   return (
     <div className="flex flex-col gap-20 pb-20">
       
+      {/* 1. Hero Banner */}
       <Hero />
 
+      {/* 2. About Section */}
       <About />
 
-      {/* Featured Destinations */}
+      {/* 3. Featured Destinations (Packages) */}
       <section className="bg-gray-50 py-20">
         <div className="container mx-auto px-4 md:px-6">
           <SectionHeader 
@@ -53,12 +49,14 @@ const Home: React.FC = () => {
             linkText={t('feat.viewAll')}
           />
 
+          {/* Grid Layout for Cards */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {featuredPackages.map((pkg) => (
               <PackageCard key={pkg.id} pkg={pkg} />
             ))}
           </div>
           
+          {/* Mobile-only "View All" button */}
           <div className="mt-8 text-center md:hidden">
             <Link to="/destinations" className="inline-flex items-center gap-2 text-brand-red font-semibold">
               {t('feat.viewAll')} <ArrowRight size={18} />
@@ -67,7 +65,7 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Gallery Preview */}
+      {/* 4. Gallery Preview */}
       <section className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-12">
            <span className="text-brand-red font-bold tracking-wider uppercase text-sm mb-2 block">{t('gallery.title')}</span>
@@ -83,9 +81,10 @@ const Home: React.FC = () => {
         </div>
       </section>
 
+      {/* 5. Testimonials (Marquee) */}
       <Testimonials />
 
-      {/* Blog Preview */}
+      {/* 6. Blog Preview */}
       <section className="container mx-auto px-4 md:px-6">
         <SectionHeader 
           title={t('blog.latest')}
@@ -100,6 +99,7 @@ const Home: React.FC = () => {
         </div>
       </section>
 
+      {/* 7. Call To Action Footer */}
       <CTA />
 
     </div>

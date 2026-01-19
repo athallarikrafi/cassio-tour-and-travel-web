@@ -1,12 +1,9 @@
+
 /**
- * Blog Detail Page Component
+ * BlogDetail.tsx - Single Article Page
  * 
- * Renders the full content of a selected blog post.
- * Features:
- * - Header with author and date metadata.
- * - Featured image.
- * - Full text content.
- * - Social sharing section.
+ * Fetches a specific blog post based on the URL ID and displays
+ * the full content formatted as an article.
  */
 
 import React, { useEffect } from 'react';
@@ -16,16 +13,44 @@ import { ArrowLeft, Calendar, User, Share2 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const BlogDetail: React.FC = () => {
+  /**
+   * =========================================================================
+   * EXPLANATION: "Get ID from URL"
+   * =========================================================================
+   * You asked: "What URL? I don't see one."
+   * 
+   * The "URL" is the address bar in your web browser (e.g., Chrome).
+   * 
+   * 1. In 'App.tsx', we created a rule: path="/blog/:id"
+   *    The colon ":" tells React that this part is a VARIABLE, not just text.
+   * 
+   * 2. When a user clicks a card on the Blog page, the browser address changes to:
+   *    .../blog/tips-umroh-pertama
+   *    
+   * 3. The `useParams()` function below acts like a scanner. 
+   *    It looks at the browser address bar, finds the text in the ":id" position
+   *    (which is "tips-umroh-pertama"), and saves it into the `id` variable below.
+   * 
+   * So, we aren't writing the URL here. We are *reading* it from the browser.
+   * =========================================================================
+   */
   const { id } = useParams<{ id: string }>();
+
   const navigate = useNavigate();
   const { t, getLang } = useLanguage();
   
+  // Now that we have the ID (e.g., "tips-umroh-pertama"), 
+  // we look through our "database" (BLOG_POSTS array) to find the matching article.
   const post = BLOG_POSTS.find(p => p.id === id);
 
+  // Scroll to top on load
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
 
+  // Handle Invalid ID
+  // If the user types a random URL like ".../blog/blablabla", 'post' will be undefined.
+  // We show an error message instead of crashing.
   if (!post) {
     return (
       <div className="h-screen flex flex-col items-center justify-center">
@@ -38,6 +63,8 @@ const BlogDetail: React.FC = () => {
   return (
     <div className="py-12 bg-white min-h-screen">
       <article className="container mx-auto px-4 md:px-6 max-w-4xl">
+        
+        {/* Back Button */}
         <button 
           onClick={() => navigate(-1)} 
           className="group flex items-center gap-3 bg-gray-100 hover:bg-gray-200 text-gray-800 px-6 py-3 rounded-full font-semibold transition-all mb-8"
@@ -46,6 +73,7 @@ const BlogDetail: React.FC = () => {
           <span className="text-base">{t('blogDetail.back')}</span>
         </button>
 
+        {/* Header Section */}
         <div className="mb-8">
           <span className="bg-gray-100 text-gray-800 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide mb-4 inline-block">
             {t('blogDetail.guide')}
@@ -66,10 +94,13 @@ const BlogDetail: React.FC = () => {
           </div>
         </div>
 
+        {/* Featured Image */}
         <div className="rounded-2xl overflow-hidden mb-10 shadow-lg">
           <img src={post.image} alt={getLang(post, 'title')} className="w-full h-auto object-cover max-h-[500px]" />
         </div>
 
+        {/* Article Body */}
+        {/* 'prose' class comes from Tailwind Typography (if installed), otherwise basic styling applies */}
         <div className="prose prose-lg max-w-none text-gray-700 leading-relaxed">
           <p className="font-bold text-xl text-gray-900 mb-6">{getLang(post, 'summary')}</p>
           
@@ -80,6 +111,7 @@ const BlogDetail: React.FC = () => {
           </div>
         </div>
 
+        {/* Share Section Footer */}
         <div className="mt-12 pt-8 border-t border-gray-200">
            <div className="flex justify-between items-center">
               <p className="font-bold text-gray-900">{t('blogDetail.share')}</p>

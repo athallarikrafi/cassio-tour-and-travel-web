@@ -1,8 +1,8 @@
 /**
- * Section Header Component
+ * SectionHeader.tsx - Reusable Header
  * 
- * Reusable component for section titles on the Home page.
- * Supports a subtitle, main title, and an optional link to a full page.
+ * Instead of writing <h2>...</h2> every time we need a section title on the Home page,
+ * we use this component. It ensures consistent styling for titles and "View All" links.
  */
 
 import React from 'react';
@@ -10,11 +10,11 @@ import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 
 interface SectionHeaderProps {
-  subtitle?: string;
-  title: string;
-  linkTo?: string;
-  linkText?: string;
-  center?: boolean;
+  subtitle?: string; // Optional small text above title
+  title: string;     // Main big title
+  linkTo?: string;   // Optional URL for "View All"
+  linkText?: string; // Text for the link
+  center?: boolean;  // Should text be centered?
 }
 
 const SectionHeader: React.FC<SectionHeaderProps> = ({ 
@@ -35,6 +35,7 @@ const SectionHeader: React.FC<SectionHeaderProps> = ({
         <h2 className="text-3xl md:text-4xl font-bold text-gray-900">{title}</h2>
       </div>
       
+      {/* Conditionally render link only if both linkTo and linkText are provided */}
       {linkTo && linkText && (
         <Link 
           to={linkTo} 
